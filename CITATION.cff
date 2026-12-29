@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use SafeInstall in your research or work, please cite it as below."
+title: "SafeInstall - check before you install"
+authors:
+  - family-names: "Elugam"
+    given-names: "Aman"
+    alias: "amanvicky"
+repository-code: "https://github.com/amanvicky/safeinstall"
+url: "https://amanvicky.github.io/safeinstall/"
+license: MIT
+abstract: "Live safety checks for npm and PyPI packages: known vulnerabilities from OSV.dev, typosquat detection, install-script warnings, maintenance health and licence, in the browser and via a zero-dependency CLI."
+keywords:
+  - supply-chain-security
+  - typosquatting
+  - vulnerability-scanning
+  - npm
+  - pypi

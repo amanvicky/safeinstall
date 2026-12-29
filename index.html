@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeInstall — Check before you install</title>
+<meta name="description" content="Paste any npm or pip install command and instantly check live vulnerabilities, typosquats, install scripts, maintenance and licence. Free, no sign-up, no API keys.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+<header class="wrap">
+  <div class="brand">🛡️ SafeInstall</div>
+  <p class="tagline">Check before you install. Paste a package or an install command — get a live safety verdict in seconds.</p>
+  <p class="sub">Live data from OSV.dev, npm and PyPI · No sign-up · No API keys · Nothing you paste leaves your browser except the package name being checked</p>
+</header>
+
+<main class="wrap">
+  <form id="check-form" autocomplete="off">
+    <div class="input-row">
+      <input id="query" type="text" spellcheck="false"
+        placeholder="npm install lodash   ·   pip install requests   ·   react@18.2.0   ·   django==5.0"
+        aria-label="Package name or install command">
+      <select id="ecosystem" aria-label="Ecosystem">
+        <option value="auto">Auto-detect</option>
+        <option value="npm">npm</option>
+        <option value="pypi">PyPI</option>
+      </select>
+      <button id="check-btn" type="submit">Check</button>
+    </div>
+    <div class="examples">
+      Try:
+      <button type="button" class="chip" data-q="npm install lodash">lodash</button>
+      <button type="button" class="chip" data-q="pip install requests">requests</button>
+      <button type="button" class="chip" data-q="npm install lodahs">lodahs (typosquat?)</button>
+      <button type="button" class="chip" data-q="npm install event-stream@3.3.6">event-stream@3.3.6</button>
+      <button type="button" class="chip" data-q="pip install django==3.2">django==3.2</button>
+    </div>
+  </form>
+
+  <div id="recent" class="recent" hidden>
+    <span>Recent:</span> <span id="recent-list"></span>
+  </div>
+
+  <section id="result" aria-live="polite"></section>
+
+  <section class="how">
+    <h2>What it checks</h2>
+    <div class="grid">
+      <div class="card"><h3>🐛 Known vulnerabilities</h3><p>Live query to the OSV.dev database for the exact version you would install.</p></div>
+      <div class="card"><h3>🎭 Typosquats</h3><p>Names one or two edits away from very popular packages — a classic malware trick.</p></div>
+      <div class="card"><h3>⚙️ Install scripts</h3><p>npm packages that run code during <code>npm install</code> get flagged; that is how most supply-chain attacks execute.</p></div>
+      <div class="card"><h3>🫀 Maintenance health</h3><p>Last publish date, package age, maintainers, downloads, deprecation and licence.</p></div>
+    </div>
+    <p class="fineprint">The score is a transparent heuristic, not a guarantee. A high score means “no obvious red flags found in live public data”, not “proven safe”. Always pin versions and review what you ship.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Free &amp; open source (MIT) · <a href="https://github.com/amanvicky/safeinstall">github.com/amanvicky/safeinstall</a> · CLI: <code>python3 safeinstall.py requests</code></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
